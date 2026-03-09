@@ -4,7 +4,7 @@ using Assets.Scripts;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine.SceneManagement;
-using TMPro; // UI ke liye zaroori
+using TMPro; 
 
 public class GameManager : MonoBehaviour
 {
@@ -13,18 +13,16 @@ public class GameManager : MonoBehaviour
     public GameObject PausePanel;
 
     [Header("Game Over UI")]
-    public GameObject GameOverPanel;      // Game Over wala panel
-    public TextMeshProUGUI ResultTitle;   // "You Won" ya "Try Again" likhne ke liye
-    public GameObject NextLevelButton;    // Next Level button (Haarne par chupane ke liye)
+    public GameObject GameOverPanel;     
+    public TextMeshProUGUI ResultTitle;  
+    public GameObject NextLevelButton;   
 
     [Header("Game References")]
     public CameraFollow cameraFollow;
     public SlingShot slingshot;
 
-    // --- SCORING SYSTEM ---
     public static int Score = 0;
 
-    // Game State variables
     int currentBirdIndex;
     [HideInInspector]
     public static GameState CurrentGameState = GameState.Playing;
@@ -35,39 +33,32 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        // 1. Reset Time & Score
         Time.timeScale = 1;
         Score = 0;
 
-        // 2. Hide all Panels initially
         if (PausePanel != null) PausePanel.SetActive(false);
         if (GameOverPanel != null) GameOverPanel.SetActive(false);
 
         CurrentGameState = GameState.Playing;
         slingshot.enabled = false;
 
-        // 3. Find Game Objects
         Bricks = new List<GameObject>(GameObject.FindGameObjectsWithTag("Brick"));
         Birds = new List<GameObject>(GameObject.FindGameObjectsWithTag("Bird"));
         Pigs = new List<GameObject>(GameObject.FindGameObjectsWithTag("Pig"));
 
-        // 4. Subscribe Events
         slingshot.BirdThrown -= Slingshot_BirdThrown;
         slingshot.BirdThrown += Slingshot_BirdThrown;
 
-        // 5. Start Game Animation
         AnimateBirdToSlingshot();
     }
 
     void Update()
     {
-        // Update Score UI
         if (ScoreText != null) ScoreText.text = "Score: " + Score;
 
         switch (CurrentGameState)
         {
             case GameState.Playing:
-                // Check if bird has stopped or timeout
                 if (slingshot.slingshotState == SlingshotState.BirdFlying &&
                     (BricksBirdsPigsStoppedMoving() || Time.time - slingshot.TimeSinceThrown > 5f))
                 {
@@ -80,33 +71,26 @@ public class GameManager : MonoBehaviour
                 break;
         }
     }
-
-    // --- BUTTON FUNCTIONS (Inspector mein connect karein) ---
-
     public void PauseGame()
     {
         if (PausePanel != null) PausePanel.SetActive(true);
         Time.timeScale = 0;
     }
-
     public void ResumeGame()
     {
         if (PausePanel != null) PausePanel.SetActive(false);
         Time.timeScale = 1;
     }
-
     public void RestartLevel()
     {
         Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
-
     public void GoToMainMenu()
     {
         Time.timeScale = 1;
         SceneManager.LoadScene("MainMenu");
     }
-
     public void LoadNextLevel()
     {
         Time.timeScale = 1;
@@ -118,12 +102,10 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Game Finished! Wapis Menu par ja rahe hain.");
+            Debug.Log("Game Finished! Going to Main Menu!");
             SceneManager.LoadScene("MainMenu");
         }
     }
-
-    // --- LOGIC HELPER FUNCTIONS ---
 
     private bool AllPigsDestroyed()
     {
@@ -140,16 +122,15 @@ public class GameManager : MonoBehaviour
             {
                 cameraFollow.IsFollowing = false;
 
-                // --- JEET AUR HAAR KA FAISLA ---
                 if (AllPigsDestroyed())
                 {
                     CurrentGameState = GameState.Won;
-                    ShowGameOverUI(true); // Player Won
+                    ShowGameOverUI(true);
                 }
                 else if (currentBirdIndex == Birds.Count - 1)
                 {
                     CurrentGameState = GameState.Lost;
-                    ShowGameOverUI(false); // Player Lost
+                    ShowGameOverUI(false); 
                 }
                 else
                 {
@@ -159,8 +140,6 @@ public class GameManager : MonoBehaviour
                 }
             });
     }
-
-    // --- UI & SAVE SYSTEM LOGIC ---
     void ShowGameOverUI(bool isWin)
     {
         if (GameOverPanel != null)
@@ -172,27 +151,23 @@ public class GameManager : MonoBehaviour
                 if (ResultTitle != null) ResultTitle.text = "LEVEL CLEARED!";
                 if (NextLevelButton != null) NextLevelButton.SetActive(true);
 
-                // --- SAVE SYSTEM: UNLOCK NEXT LEVEL ---
                 int currentLevelIndex = SceneManager.GetActiveScene().buildIndex;
                 int nextLevelToUnlock = currentLevelIndex + 1;
 
-                // Agar agla level pehle se unlocked nahi hai, tabhi save karo
                 if (nextLevelToUnlock > PlayerPrefs.GetInt("LevelsUnlocked", 1))
                 {
                     PlayerPrefs.SetInt("LevelsUnlocked", nextLevelToUnlock);
                     PlayerPrefs.Save();
                     Debug.Log("Level " + nextLevelToUnlock + " Unlocked!");
                 }
-                // -------------------------------------
             }
             else
             {
                 if (ResultTitle != null) ResultTitle.text = "TRY AGAIN";
-                if (NextLevelButton != null) NextLevelButton.SetActive(false); // Haar gaye to Next button mat dikhao
+                if (NextLevelButton != null) NextLevelButton.SetActive(false);
             }
         }
     }
-
     void AnimateBirdToSlingshot()
     {
         CurrentGameState = GameState.BirdMovingToSlingshot;
@@ -225,7 +200,6 @@ public class GameManager : MonoBehaviour
         }
         return true;
     }
-
     public static void AutoResize(int screenWidth, int screenHeight)
     {
         Vector2 resizeRatio = new Vector2((float)Screen.width / screenWidth, (float)Screen.height / screenHeight);

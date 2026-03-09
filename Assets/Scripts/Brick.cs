@@ -11,12 +11,10 @@ public class Brick : MonoBehaviour
 
         float damage = col.gameObject.GetComponent<Rigidbody2D>().linearVelocity.magnitude * 10;
         if (damage >= 10) GetComponent<AudioSource>().Play();
-
         Health -= damage;
-
         if (Health <= 0)
         {
-            GameManager.Score += 500; // 500 Points
+            GameManager.Score += 500;
             Destroy(this.gameObject);
         }
     }

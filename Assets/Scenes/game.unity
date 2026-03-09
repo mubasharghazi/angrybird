@@ -3960,13 +3960,13 @@ Transform:
   - {fileID: 900531900}
   - {fileID: 1460999898}
   - {fileID: 1656411620}
-  - {fileID: 2139928071}
   - {fileID: 476635799}
   - {fileID: 1933814260}
   - {fileID: 533931920}
   - {fileID: 1167455257}
   - {fileID: 13142067}
   - {fileID: 22570266}
+  - {fileID: 2139928071}
   - {fileID: 1334146388}
   - {fileID: 704551812}
   m_Father: {fileID: 0}
@@ -5843,6 +5843,18 @@ PrefabInstance:
     - target: {fileID: 400000, guid: bdf84bd8ec85a734ca6dfe398bfd99f4, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000000, guid: bdf84bd8ec85a734ca6dfe398bfd99f4, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000000, guid: bdf84bd8ec85a734ca6dfe398bfd99f4, type: 3}
+      propertyPath: m_GravityScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000000, guid: bdf84bd8ec85a734ca6dfe398bfd99f4, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -3,8 +3,6 @@ using System.Collections;
 
 public class CameraFixAspectRatio : MonoBehaviour
 {
-
-    // Use this for initialization
     void Start()
     {
         Camera camera = GetComponent<Camera>();

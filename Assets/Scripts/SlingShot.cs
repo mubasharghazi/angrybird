@@ -6,14 +6,13 @@ using DG.Tweening;
 
 public class SlingShot : MonoBehaviour
 {
-
     //a vector that points in the middle between left and right parts of the slingshot
     private Vector3 SlingshotMiddleVector;
 
     [HideInInspector]
     public SlingshotState slingshotState;
 
-    //the left and right parts of the slingshot
+    //left and right parts of the slingshot
     public Transform LeftSlingshotOrigin, RightSlingshotOrigin;
 
     //two line renderers to simulate the "strings" of the slingshot
@@ -34,8 +33,6 @@ public class SlingShot : MonoBehaviour
 
     [HideInInspector]
     public float TimeSinceThrown;
-
-    // Use this for initialization
     void Start()
     {
         //set the sorting layer name for the line renderers
@@ -176,13 +173,6 @@ public class SlingShot : MonoBehaviour
     {
         TrajectoryLineRenderer.enabled = active;
     }
-
-
-    /// <summary>
-    /// Another solution (a great one) can be found here
-    /// http://wiki.unity3d.com/index.php?title=Trajectory_Simulation
-    /// </summary>
-    /// <param name="distance"></param>
     void DisplayTrajectoryLineRenderer2(float distance)
     {
         SetTrajectoryLineRenderesActive(true);
@@ -212,11 +202,4 @@ public class SlingShot : MonoBehaviour
         for (int i = 0; i < segmentCount; i++)
             TrajectoryLineRenderer.SetPosition(i, segments[i]);
     }
-
-
-
-    ///http://opengameart.org/content/forest-themed-sprites
-    ///forest sprites found on opengameart.com
-    ///© 2012-2013 Julien Jorge <julien.jorge@stuff-o-matic.com>
-
 }

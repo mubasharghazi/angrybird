@@ -11,7 +11,6 @@ public class Pig : MonoBehaviour
     {
         ChangeSpriteHealth = Health - 30f;
     }
-
     void OnCollisionEnter2D(Collision2D col)
     {
         if (col.gameObject.GetComponent<Rigidbody2D>() == null) return;
@@ -34,10 +33,12 @@ public class Pig : MonoBehaviour
             if (Health <= 0) Die();
         }
     }
-
     void Die()
     {
-        GameManager.Score += 5000; // 5000 Points
+        GameManager.Score += 5000;
         Destroy(gameObject);
     }
+
+   
+
 }
